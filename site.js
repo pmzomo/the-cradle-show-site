@@ -134,7 +134,7 @@
     set(home, '--cover', cover.toFixed(2));
     home.classList.toggle('is-covered', cover >= 1); // nothing to paint once fully hidden
     effects.forEach(([el], i) => set(el, '--p', shown[i].toFixed(3)));
-    const strength = innerWidth < 600 ? 0.5 : 1;
+    const strength = innerWidth < 600 ? 0.25 : 1; // gentle on phones
     layers.forEach(({ el, name, travel }, i) => {
       const box = boxes[i];
       if (box.bottom < -100 || box.top > vh + 100) return;
