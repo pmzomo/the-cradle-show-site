@@ -143,3 +143,66 @@ body { display: block; }
   .motion .editorial .dim::before { translate: none; }
   .editorial .section:not(.dim), .editorial .bleed, .editorial .profile { background-position: 0 0; }
 }
+
+/* ===================== Phones (iPhone first, then Android) ===================== */
+a, button { -webkit-tap-highlight-color: rgba(228, 185, 120, .18); }
+.site-footer li a { min-width: 44px; }
+/* Keep clear of the notch and rounded corners when held sideways. */
+:root { --gutter: max(clamp(16px, 3.2vw, 44px), env(safe-area-inset-left), env(safe-area-inset-right)); }
+.editorial { --pad: max(clamp(20px, 5vw, 64px), (100% - 1200px) / 2, env(safe-area-inset-left), env(safe-area-inset-right)); }
+
+/* Readable small print: nothing under 11px. */
+@media (max-width: 899px), (max-height: 500px) {
+  .home .presenter-line { font-size: .75rem; }
+  .home .tagline { font-size: .75rem; letter-spacing: .1em; color: #b9b5ae; }
+  .home .label { font-size: .7rem; letter-spacing: .1em; text-indent: .1em; opacity: 1; }
+  .home .launch-date { font-size: .74rem; }
+  .menu-ready .nav-toggle { font-size: .74rem; }
+  .menu-ready .site-nav a { font-size: .8rem; color: #ded8cd; }
+  .editorial .facts span, .editorial .status { font-size: .74rem; }
+}
+
+@media (max-width: 599px) {
+  .editorial .opener { --pad: max(16px, env(safe-area-inset-left)); }
+  .editorial .opener .hero-copy { padding: 22px 20px; }
+  .editorial .opener .chapter-title { font-size: clamp(2.1rem, 9.6vw, 2.7rem); }
+}
+
+/* The splash film fills an upright phone, with no bars above and below. */
+@media (orientation: portrait) and (max-width: 599px) {
+  .site-intro__video { object-fit: cover; padding: 0; }
+  .intro-pending.intro-film .site-intro { background-size: cover; }
+}
+
+/* A phone held sideways: microphone on the left, everything else beside it, on one screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .home { padding-top: 66px; }
+  .home > .hero { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); align-content: center; column-gap: 12px; padding-bottom: 10px; --card-w: 30px; --group-gap: 12px; }
+  .home > .hero > * { grid-column: 2; justify-self: center; }
+  .home > .hero > .stage { grid-column: 1; grid-row: 1 / span 6; justify-self: stretch; --stage-h: calc(100svh - 92px); margin: 0; }
+  .home .rig { --mic-h: min(var(--stage-h) - 24px, 32vw); }
+  .home .table { display: none; }
+  .home .presenter { margin: 0; }
+  .home .title { margin-top: 6px; font-size: clamp(1.7rem, 9svh, 2.4rem); }
+  .home .tagline { margin-top: 4px; white-space: normal; max-width: 34em; }
+  .home .countdown-wrap { margin-top: 10px; }
+  .home .launch-date { margin-top: 8px; }
+  .home .soon { margin-top: 6px; font-size: 1.05rem; }
+}
+
+/* Short upright screens, which is every iPhone once Safari's toolbars are showing: shrink the microphone so the home screen fits. */
+@media (orientation: portrait) and (max-width: 599px) and (max-height: 760px) {
+  .home > .hero > .stage { --stage-h: clamp(140px, 100svh - 500px, 340px); margin-top: 0; }
+  .home .rig { --mic-h: min(var(--stage-h) - 16px, 82vw); }
+  .home .presenter { margin-top: 2px; }
+  .home .title { margin-top: 10px; font-size: clamp(2.1rem, 10vw, 2.5rem); }
+  .home .tagline { margin-top: 6px; }
+  .home .countdown-wrap { margin-top: 10px; }
+  .home .launch-date { margin-top: 8px; }
+  .home .soon { margin-top: 10px; }
+}
+@media (orientation: portrait) and (max-width: 599px) and (max-height: 600px) {
+  .home > .hero > .stage { --stage-h: clamp(96px, 100svh - 470px, 200px); }
+  .home .title { font-size: 1.8rem; }
+  .home .soon { margin-top: 4px; font-size: 1.05rem; }
+}

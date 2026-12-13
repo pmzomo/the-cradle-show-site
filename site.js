@@ -81,7 +81,7 @@
   const steps = $('.steps');
   const links = [...document.querySelectorAll('.site-nav a, .site-footer a')];
   // Element, and the share of the screen it travels through before its effect is complete.
-  const effects = [[show, 0.9], [$('.soundwave'), 0.75], [$('.portrait'), 0.6]];
+  const effects = [[show, 0.9], [$('.soundwave'), 0.75], [$('.portrait'), innerWidth < 600 ? 0.2 : 0.6]];
   const clamp = (n) => Math.min(1, Math.max(0, n));
   // Parallax: [elements, property, travel]. Travel is a share of the height, or pixels if above 1.
   const layers = [
