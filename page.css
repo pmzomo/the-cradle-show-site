@@ -1,0 +1,145 @@
+/*
+ * The single page: fixed header, chapters and scroll effects.
+ * Effects run only under html.motion (set by site.js). --p is scroll progress, 0 to 1;
+ * without JavaScript or with reduced motion everything shows in its finished state.
+ */
+body { display: block; }
+
+.skip-link { position: fixed; left: 16px; top: -80px; z-index: 40; padding: 12px 18px; background: #eebb6e; color: #080b14; }
+.skip-link:focus { top: 12px; }
+
+.masthead { padding-bottom: 8px; border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
+.masthead.is-stuck { background: rgba(8, 11, 20, .94); border-bottom-color: rgba(238, 187, 110, .22); }
+.home-link { display: block; }
+.masthead .logo { transition: width .3s; }
+.masthead.is-stuck .logo { width: 150px; }
+
+.progress { position: fixed; z-index: 30; inset: 0 0 auto 0; height: 2px; background: #eebb6e; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+.home { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--obsidian); }
+@media (max-width: 899px) {
+  .home { padding-top: calc(max(14px, env(safe-area-inset-top)) + clamp(170px, 18vw, 250px) * .322); }
+}
+.chapters { position: relative; z-index: 6; }
+
+/* 1. Curtain rise: the homepage stays put and dims while the chapters slide over it. */
+.motion .home { position: sticky; top: var(--home-top, 0px); }
+.motion .chapters { box-shadow: 0 -1px 0 rgba(238, 187, 110, .5), 0 -30px 60px rgba(0, 0, 0, .7); }
+.motion .home > .hero { opacity: calc(1 - var(--cover, 0) * .75); }
+
+/* 2. Opening lens: the studio photo widens from a circle. */
+.motion .opener .hero-bg { clip-path: circle(calc(14% + var(--p, 1) * 66%) at 50% 50%); }
+
+/* 4. Gold thread down the three steps. */
+.editorial .steps { position: relative; grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 760px; margin-inline: auto; }
+.steps::before, .steps::after { content: ""; position: absolute; top: 0; bottom: 0; left: 7px; width: 2px; background: rgba(238, 187, 110, .22); }
+.steps::after { background: #eebb6e; transform: scaleY(var(--p, 1)); transform-origin: top; }
+.editorial .steps li { position: relative; padding: 0 0 0 56px; border: 0; transition: opacity .4s; }
+.steps li::after { content: ""; position: absolute; z-index: 1; top: 16px; left: 1px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #eebb6e; background: #eebb6e; }
+.motion .steps li:not(.is-lit) { opacity: .55; }
+.motion .steps li:not(.is-lit)::after { background: #101424; }
+
+/* 5. Sound wave between the two chapters. */
+.soundwave { padding: 56px 0; background: #080b14; }
+.soundwave svg { display: block; width: 100%; height: clamp(110px, 18vw, 200px); fill: #d19c50; }
+.motion .soundwave svg { clip-path: inset(0 calc((1 - var(--p, 1)) * 100%) 0 0); }
+
+/* 6. Crescent reveal: a curved wipe across the host portrait. */
+.motion .portrait { clip-path: circle(calc(var(--p, 1) * 170%) at 118% 40%); }
+
+/* 3. Card stack, on screens with room for it. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .motion .editorial .stack { display: block; max-width: 920px; margin-inline: auto; }
+  .motion .editorial .stack .card { position: sticky; top: calc(100px + var(--i) * 16px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; column-gap: 40px; height: 340px; margin-bottom: 40px; overflow: hidden; background: #141a2c; border: 1px solid rgba(238, 187, 110, .35); box-shadow: 0 -12px 30px rgba(0, 0, 0, .55); }
+  .motion .editorial .stack .card img { grid-row: 1 / 3; width: 100%; height: 338px; aspect-ratio: auto; }
+  .motion .editorial .stack h3 { align-self: end; margin: 0 40px 10px 0; font-size: 2.3rem; }
+  .motion .editorial .stack p { align-self: start; padding-right: 40px; font-size: 1.1rem; }
+}
+
+@media print { .masthead, .home { position: static; } .progress { display: none; } }
+
+/* Colour grade: richer, slightly punchier pictures and logo. The splash video is left as filmed. */
+.editorial .opener .hero-bg, .editorial .cta .cta-bg { filter: saturate(1.22) contrast(1.08); }
+.editorial .portrait img { filter: saturate(1.08) contrast(1.05); }
+.home .mic, .masthead .logo, .editorial .footer-logo, .soundwave svg { filter: saturate(1.15) contrast(1.05); }
+.home .mic { filter: saturate(1.15) contrast(1.06) drop-shadow(0 18px 26px rgba(0, 0, 0, .65)); }
+.dim::before { filter: saturate(1.25) contrast(1.06); }
+
+/* ===================== Glass ===================== */
+.editorial { --blur: blur(18px) saturate(1.4); }
+
+/* Soft blue and gold light, so the glass has something to blur. --g drifts it on scroll. */
+.editorial .section:not(.dim), .editorial .bleed {
+  background-image: radial-gradient(420px 420px at 12% 30%, rgba(70, 110, 255, .2), transparent 70%), radial-gradient(380px 380px at 88% 68%, rgba(228, 170, 80, .14), transparent 70%), radial-gradient(460px 460px at 55% 100%, rgba(70, 110, 255, .14), transparent 70%);
+  background-position: 0 var(--g, 0px);
+}
+.editorial .profile { background: radial-gradient(520px 520px at 78% 48%, rgba(70, 110, 255, .24), transparent 70%), radial-gradient(360px 360px at 95% 78%, rgba(228, 170, 80, .2), transparent 70%); background-position: 0 var(--g, 0px); }
+
+/* Frosted glass lies on the photos themselves: no frames or borders. */
+.editorial .card, .editorial .split-media, .editorial .portrait { overflow: hidden; border-radius: 14px; box-shadow: 0 24px 50px rgba(0, 0, 0, .45); }
+.shot { position: relative; overflow: hidden; }
+
+/* Cards: the text rests on a frosted pane over the foot of the photo. */
+.editorial .card { display: grid; }
+.editorial .card > * { grid-area: 1 / 1; }
+.editorial .card .shot img { height: 100%; aspect-ratio: 4 / 5; }
+.editorial .frost { position: relative; z-index: 1; align-self: end; padding: 18px 20px 20px; background: rgba(12, 18, 40, .7); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.editorial .card .frost h3 { margin: 0 0 6px; }
+.editorial .card .frost p { color: var(--warm-white); }
+
+/* Photos without text get a soft frost along the lower edge. The portrait's is shallow, to keep the face clear. */
+.editorial .split-media .shot { position: absolute; inset: 0; }
+.editorial .split-media::after, .editorial .portrait::after {
+  content: ""; position: absolute; z-index: 1; inset: auto 0 0 0; height: 32%; background: rgba(120, 150, 255, .1);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  -webkit-mask-image: linear-gradient(transparent, #000 65%); mask-image: linear-gradient(transparent, #000 65%);
+}
+.editorial .portrait { position: relative; }
+.editorial .portrait::after { height: 18%; }
+.editorial .portrait img { box-shadow: none; }
+
+/* Panels for the text that sits on or beside full-width photos. */
+.editorial .opener .hero-copy, .editorial .cta .cta-copy, .editorial .bleed-copy {
+  padding: clamp(22px, 3.4vw, 44px); border-radius: 20px; background: rgba(14, 20, 44, .46);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+.editorial .bleed-copy { margin: clamp(20px, 4vw, 64px); }
+
+/* ===================== Parallax ===================== */
+/* --y is set by site.js on the container; photos are enlarged so no gap shows. */
+.motion .editorial .shot img, .motion .editorial .bleed-media img { scale: 1.14; translate: 0 var(--y, 0px); }
+.motion .editorial .hero-bg, .motion .editorial .cta-bg { scale: 1.2; translate: 0 var(--y, 0px); }
+.motion .editorial .portrait { translate: 0 var(--y, 0px); }
+.editorial .bleed-media { overflow: hidden; }
+.motion .editorial .dim::before { scale: 1.2; translate: 0 var(--g, 0px); }
+
+/* Stacked cards: the photo fills the card and the frost covers its right half. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .motion .editorial .stack .card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 100%; column-gap: 0; border: 0; background: #141a2c; }
+  .motion .editorial .stack .card .shot { grid-area: 1 / 1 / 2 / 3; height: 340px; }
+  .motion .editorial .stack .card img { height: 340px; aspect-ratio: auto; }
+  .motion .editorial .stack .card .frost { grid-area: 1 / 2; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 32px 40px; }
+  .motion .editorial .stack h3, .motion .editorial .stack p { align-self: stretch; margin-right: 0; padding: 0; }
+}
+
+@media (max-width: 599px) {
+  .editorial { --blur: blur(9px) saturate(1.3); }
+  .editorial .bleed-copy { margin: 16px; }
+  /* The opener photo sits above the headline here, so it stays put. */
+  .motion .editorial .opener .hero-bg { scale: 1; translate: none; }
+}
+
+/* ===================== Smoothness ===================== */
+.motion .home.is-covered { visibility: hidden; }
+/* Nothing behind the splash animates, or downloads photos, while it is on screen. */
+.intro-pending .chapters img { display: none; }
+.intro-pending .home .rig-float { animation-play-state: paused; }
+.motion .editorial .shot img, .motion .editorial .bleed-media img, .motion .editorial .hero-bg, .motion .editorial .cta-bg { will-change: translate; }
+/* Phones and tablets: the same look with less to repaint while scrolling. */
+@media (max-width: 899px), (pointer: coarse) {
+  .editorial { --blur: blur(7px); }
+  .dim::before, .editorial .opener .hero-bg, .editorial .cta .cta-bg, .editorial .portrait img, .soundwave svg { filter: none; }
+  .motion .editorial .dim::before { translate: none; }
+  .editorial .section:not(.dim), .editorial .bleed, .editorial .profile { background-position: 0 0; }
+}

@@ -1,0 +1,89 @@
+/* Shared header navigation. Used by index.html and the editorial pages. */
+
+.site-nav { position: relative; font-family: Manrope, Inter, system-ui, sans-serif; }
+.site-nav ul {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 34px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b9b1a4;
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 8px;
+  height: 1px;
+  background: #eebf73;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.site-nav a:hover { color: #f4efe6; }
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after,
+.site-nav a[aria-current]::after { transform: scaleX(1); }
+.site-nav a[aria-current] { color: #f4efe6; }
+.site-nav a:focus-visible,
+.nav-toggle:focus-visible { outline: 2px solid #eebf73; outline-offset: 3px; }
+
+.nav-toggle { display: none; }
+
+/* Collapsed menu. Only applied when site.js is running, so links never vanish. */
+@media (max-width: 1099px) {
+  .menu-ready .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(238, 191, 115, .35);
+    border-radius: 1px;
+    background: rgba(9, 12, 22, .7);
+    color: #f4efe6;
+    font: 500 .66rem/1 Manrope, Inter, system-ui, sans-serif;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .nav-toggle-lines { display: block; width: 18px; height: 7px; border-block: 1px solid #eebf73; }
+  .nav-toggle[aria-expanded="true"] { border-color: #eebf73; }
+  .menu-ready .site-nav ul {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    min-width: min(270px, calc(100vw - 32px));
+    padding: 8px 22px;
+    background: #101424;
+    border: 1px solid rgba(238, 191, 115, .22);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, .6);
+    text-align: left;
+  }
+  .menu-ready .site-nav.is-open ul { display: flex; }
+  .menu-ready .site-nav li + li { border-top: 1px solid rgba(238, 191, 115, .16); }
+  .menu-ready .site-nav a { width: 100%; min-height: 52px; }
+}
+@media (max-width: 1099px) {
+  html:not(.menu-ready) .site-nav ul { flex-wrap: wrap; justify-content: flex-end; gap: 0 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a, .site-nav a::after { transition: none; }
+}
