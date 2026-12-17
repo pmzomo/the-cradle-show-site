@@ -323,3 +323,7 @@ a, button { -webkit-tap-highlight-color: rgba(228, 185, 120, .18); }
   .editorial .group .chapter-title { font-size: clamp(2.6rem, 12vw, 3.2rem); }
   .editorial .company { padding: 26px 20px 24px; }
 }
+
+/* Touch targets: email links and the logo are at least 44px tall. */
+.editorial .status a, .editorial .group-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+.home-link { display: flex; align-items: center; min-height: 44px; }
