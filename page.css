@@ -327,3 +327,5 @@ a, button { -webkit-tap-highlight-color: rgba(228, 185, 120, .18); }
 /* Touch targets: email links and the logo are at least 44px tall. */
 .editorial .status a, .editorial .group-contact a { display: inline-flex; align-items: center; min-height: 44px; }
 .home-link { display: flex; align-items: center; min-height: 44px; }
+
+.editorial .footer-brand .footer-legal { margin-top: 8px; max-width: 34em; letter-spacing: .02em; text-transform: none; font-size: .8rem; line-height: 1.5; }
