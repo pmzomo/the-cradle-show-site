@@ -179,7 +179,7 @@
   // The show's name stays in the corner while the film runs.
   const mark = document.createElement('img');
   mark.className = 'site-intro__mark';
-  mark.src = 'Assets/web/final-logo-horizontal-transparent.webp';
+  mark.src = 'Assets/web/gamma-logo-wide.webp';
   mark.alt = '';
   intro.append(mark);
 
@@ -316,7 +316,7 @@
     }
 
     // Readable on demand; changes only when the minute does.
-    const sentence = `${plural(parts.days, 'day')}, ${plural(parts.hours, 'hour')} and ${plural(parts.minutes, 'minute')} until The Cradle Show launches on March 1, 2027, East Africa Time.`;
+    const sentence = `${plural(parts.days, 'day')}, ${plural(parts.hours, 'hour')} and ${plural(parts.minutes, 'minute')} until The GAMMA Show launches on March 1, 2027, East Africa Time.`;
     if (textEl.textContent !== sentence) textEl.textContent = sentence;
 
     // Spoken announcements are throttled.

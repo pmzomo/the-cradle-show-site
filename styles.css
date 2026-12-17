@@ -85,7 +85,7 @@ body {
 }
 .logo {
   display: block;
-  width: clamp(170px, 18vw, 250px);
+  width: clamp(190px, 20vw, 290px);
   height: auto;
 }
 /* ---------- Hero ---------- */
@@ -421,7 +421,7 @@ body {
 .site-intro__video.is-playing { opacity: 1; }
 /* Only the way out is faded. */
 .site-intro__video.is-leaving { opacity: 0; transition: opacity .3s ease; }
-.site-intro__mark { position: absolute; z-index: 1; top: max(16px, env(safe-area-inset-top)); left: var(--gutter); width: clamp(110px, 12vw, 170px); height: auto; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.site-intro__mark { position: absolute; z-index: 1; top: max(16px, env(safe-area-inset-top)); left: var(--gutter); width: clamp(130px, 14vw, 200px); height: auto; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
 .site-intro__video.is-playing ~ .site-intro__mark { opacity: .92; }
 /* Exit: the dark fades away while the logo glides into the header. */
 .intro-pending .site-intro.is-gliding { background: transparent; pointer-events: none; transition: background-color .65s ease; }
@@ -433,19 +433,19 @@ body:has(.site-intro) .masthead .logo { visibility: hidden; }
 .site-intro.is-animating .site-intro__poster, .site-intro.is-animating .site-intro__mark, .site-intro.is-animating .site-intro__progress { visibility: hidden; }
 .site-intro__art { position: absolute; pointer-events: none; }
 .site-intro__art img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.site-intro__art.is-wide .art-emblem { clip-path: inset(0 64.4% 0 0); }
-.site-intro__art.is-wide .art-name { clip-path: inset(0 0 0 35.6%); }
-.site-intro__art.is-tall .art-emblem { clip-path: inset(0 0 34.7% 0); }
-.site-intro__art.is-tall .art-name { clip-path: inset(65.3% 0 0 0); }
+.site-intro__art.is-wide .art-emblem { clip-path: inset(0 70.7% 0 0); }
+.site-intro__art.is-wide .art-name { clip-path: inset(0 0 0 29.3%); }
+.site-intro__art.is-tall .art-emblem { clip-path: inset(0 0 48.8% 0); }
+.site-intro__art.is-tall .art-name { clip-path: inset(51.2% 0 0 0); }
 /* 1. A curved wipe uncovers the crescent, sweeping in from its open side. */
 .art-reveal { position: absolute; inset: 0; animation: art-wipe .7s cubic-bezier(.4, 0, .2, 1) both; }
-.is-wide .art-reveal { --from: 40% 50%; --reach: 75%; }
-.is-tall .art-reveal { --from: 112% 32%; --reach: 120%; }
+.is-wide .art-reveal { --from: 24% 50%; --reach: 75%; }
+.is-tall .art-reveal { --from: 108% 24%; --reach: 120%; }
 @keyframes art-wipe { from { clip-path: circle(0% at var(--from)); } to { clip-path: circle(var(--reach) at var(--from)); } }
 /* 2. The microphone glows. */
 .art-glow { position: absolute; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 205, 120, .65), rgba(228, 170, 80, .18) 40%, transparent 68%); animation: art-glow 1.1s .35s ease-out both; }
-.is-wide .art-glow { width: 42%; left: -4%; top: 50%; translate: 0 -50%; }
-.is-tall .art-glow { width: 100%; left: 0; top: -17%; }
+.is-wide .art-glow { width: 36%; left: -1%; top: 50%; translate: 0 -50%; }
+.is-tall .art-glow { width: 90%; left: 5%; top: -30%; }
 @keyframes art-glow { 0% { opacity: 0; transform: scale(.5); } 45% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
 /* 3. A gold sound wave sweeps across. */
 .art-wave { position: absolute; left: 0; right: 0; top: calc(100% + 14px); height: 34px; display: flex; align-items: center; justify-content: space-between; animation: art-wave 1s .4s ease-in-out both; }
