@@ -78,7 +78,6 @@
   const chapters = $('.chapters');
   const show = $('#show');
   const host = $('#host');
-  const group = $('#group');
   const steps = $('.steps');
   const links = [...document.querySelectorAll('.site-nav a, .site-footer a')];
   // Element, and the share of the screen it travels through before its effect is complete.
@@ -112,7 +111,7 @@
 
     // 1. Read everything.
     const max = root.scrollHeight - vh;
-    const tops = [host.getBoundingClientRect().top, show.getBoundingClientRect().top, group.getBoundingClientRect().top];
+    const tops = [host.getBoundingClientRect().top, show.getBoundingClientRect().top];
     const homeHeight = moving ? home.offsetHeight : 0;
     const cover = moving ? clamp((vh - chapters.getBoundingClientRect().top) / vh) : 0;
     const shown = moving ? effects.map(([el, travel]) => clamp((vh - el.getBoundingClientRect().top) / (vh * travel))) : [];
@@ -124,7 +123,7 @@
     // 2. Then write.
     header.classList.toggle('is-stuck', y > 40);
     set(bar, 'transform', `scaleX(${clamp(y / max).toFixed(3)})`);
-    const current = tops[2] < vh * 0.4 ? '#group' : tops[0] < vh * 0.4 ? '#host' : tops[1] < vh * 0.4 ? '#show' : '#top';
+    const current = tops[0] < vh * 0.4 ? '#host' : tops[1] < vh * 0.4 ? '#show' : '#top';
     links.forEach((link) => {
       if (link.getAttribute('href') !== current) link.removeAttribute('aria-current');
       else if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
